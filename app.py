@@ -10,7 +10,7 @@ import string
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
+# Load environment variables
 load_dotenv()
 
 app = Flask(__name__)
@@ -1101,20 +1101,22 @@ if __name__ == '__main__':
         ])
 
     if products_col.count_documents({'category': 'Vegetables'}) == 0:
-         products_col.insert_many([
+        products_col.insert_many([
             {'name': 'Carrot', 'category': 'Vegetables', 'price': 40.0, 'stock': 150, 'description': 'Fresh crunchy orange carrots.', 'image_url': 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&q=80&w=400', 'compare_price': 50.0, 'created_at': datetime.now()},
             {'name': 'Beetroot', 'category': 'Vegetables', 'price': 45.0, 'stock': 75, 'description': 'Fresh healthy beetroots.', 'image_url': 'https://images.unsplash.com/photo-1582285556752-19e496a7ab13?auto=format&fit=crop&q=80&w=400', 'compare_price': 55.0, 'created_at': datetime.now()},
             {'name': 'Potato', 'category': 'Vegetables', 'price': 30.0, 'stock': 300, 'description': 'Fresh farm potatoes.', 'image_url': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=400', 'compare_price': 40.0, 'created_at': datetime.now()},
             {'name': 'Onion', 'category': 'Vegetables', 'price': 35.0, 'stock': 250, 'description': 'Fresh red onions.', 'image_url': 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&q=80&w=400', 'compare_price': 45.0, 'created_at': datetime.now()},
             {'name': 'Tomato', 'category': 'Vegetables', 'price': 25.0, 'stock': 3, 'description': 'Fresh red juicy tomatoes. Almost out of stock!', 'image_url': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=400', 'compare_price': 30.0, 'created_at': datetime.now()},
             {'name': 'Cabbage', 'category': 'Vegetables', 'price': 20.0, 'stock': 4, 'description': 'Fresh whole green cabbage.', 'image_url': 'https://images.unsplash.com/photo-1628103195200-a7d5eaecb281?auto=format&fit=crop&q=80&w=400', 'compare_price': 25.0, 'created_at': datetime.now()}
-         ])
+        ])
 
     if products_col.count_documents({'category': 'Snacks'}) == 0:
-         products_col.insert_many([
+        products_col.insert_many([
             {'name': 'Lays Classic Salted', 'category': 'Snacks', 'price': 20.0, 'stock': 100, 'description': 'Classic salted potato chips.', 'image_url': 'https://images.unsplash.com/photo-1566478989037-e923e5285c60?auto=format&fit=crop&q=80&w=400', 'compare_price': 25.0, 'created_at': datetime.now()},
             {'name': 'Kurkure Masala Munch', 'category': 'Snacks', 'price': 20.0, 'stock': 85, 'description': 'Spicy Indian snack.', 'image_url': 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&q=80&w=400', 'compare_price': 25.0, 'created_at': datetime.now()},
             {'name': 'Doritos Nacho Cheese', 'category': 'Snacks', 'price': 50.0, 'stock': 12, 'description': 'Cheesy crunch corn chips.', 'image_url': 'https://images.unsplash.com/photo-1629813580436-e0f39acbc901?auto=format&fit=crop&q=80&w=400', 'compare_price': 60.0, 'created_at': datetime.now()}
-         ])
+        ])
 
-    app.run(debug=True, port=5000)
+    # 🔥 FINAL FIX FOR RENDER
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host='0.0.0.0', port=port)
